@@ -179,7 +179,7 @@ INSERT INTO autos_de_infracao_por_operadora (ano, mes, id_concessionaria, quanti
 (2022, 9, 'STCO', 1559),
 (2022, 10, 'STCO', 1594),
 (2022, 11, 'STCO', 1179),
-(2022, 12, 'STCO', 1278)
+(2022, 12, 'STCO', 1278),
 
 -- ANO 2021 - Página 24 do Anuário 2021 (seção 2.1.18)
 -- OBS: Neste ano, a CSN ainda operava no sistema, ela encerrou operação após julho/2021, por isso temos zeros de agosto a dezembro
