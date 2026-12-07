@@ -1,0 +1,141 @@
+{% load static %}
+{% load django_htmx %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png">
+
+    <title>Painel MobidataSSA</title>
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/leaflet.css' %}">
+
+    <script src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script>
+    <script defer src="{% static 'js/alpine.min.js' %}"></script>
+    <script defer src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script defer src="{% static 'js/leaflet.js' %}"></script>
+
+    {% htmx_script %}
+
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#sidebar-nav" data-bs-offset="140">
+    <nav class="navbar navbar-expand-lg sticky-top"
+        style="background-color: #E6D4B9; box-shadow: 0 0 6px 3px rgba(0, 0, 0, 0.3);">
+        <div class="container-xxl">
+
+            <div class="d-flex justify-content-between align-items-center">
+                <a class="navbar-brand" href="{% url 'home' %}">
+                    <img class="logo-navbar d-inline-block align-top"
+                        src="{% static 'img/logo-mobidata2-horizontal.png' %}" alt="Mobidata">
+                </a>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <a href="https://www.obmobsalvador.org/" target="_blank" class="text-decoration-none">
+                    <img src="{% static 'img/logo-obmob-sm.png' %}" alt="Observatório da Mobilidade de Salvador"
+                        style="height: 30px; width: auto; transition: transform 0.2s;">
+                </a>
+
+                <div class="vr d-none d-sm-block" style="height: 20px; opacity: 0.2;"></div>
+
+                <a href="https://github.com/lucaslopez25/mobidata-2" target="_blank" class="text-decoration-none">
+                    <img src="{% static 'img/logo-github-sm.png' %}" alt="Repositório aberto do projeto"
+                        style="height: 30px; width: auto; transition: transform 0.2s;">
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+    <div id="wrapper" class="container-xxl">
+        <div class="row">
+            <aside class="col-md-3 col-lg-2">
+                <nav id="sidebar-nav" class="sticky-top" style="top: 100px;">
+                    <ul class="nav flex-column small">
+                        {% for categoria in categorias %}
+                        <li class="nav-item mt-3 mb-1">
+                            <span class="text-uppercase fw-bold text-muted"
+                                style="font-size: 0.75rem; padding: 0 1rem;">
+                                {{ categoria.nome }}
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            {% for secao in categoria.secoes %}
+                            <a class="nav-link py-1 ps-4" href="#{{ secao.id }}">{{ secao.titulo }}</a>
+                            {% endfor %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+            </aside>
+            <main class="col-md-9 col-lg-10 ps-md-5">
+
+                {# Sumário + KPIs #}
+                <section class="pt-4 mb-5">
+                    <h1 class="mb-4">Painel MobidataSSA</h1>
+
+                    <p class="lead">{{ sumario }}</p>
+
+                    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3 my-4">
+                        {% for kpi in kpis %}
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm text-center">
+                                <div class="card-body py-3">
+                                    <div class="small text-uppercase text-muted">{{ kpi.label }}</div>
+                                    <div class="fs-4 fw-bold mt-1">{{ kpi.valor }}</div>
+                                    {% if kpi.delta %}
+                                    <div class="small
+                            {% if kpi.delta_direcao == 'up' %}text-success
+                            {% elif kpi.delta_direcao == 'down' %}text-danger
+                            {% else %}text-muted{% endif %}">
+                                        {{ kpi.delta }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                {# Seções #}
+                {% for secao in secoes %}
+                    {% include 'sections/_secao_generica.html' with secao=secao %}
+                {% endfor %}
+
+            </main>
+        </div>
+    </div>
+
+    <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 border-top"
+        style="background-color: #E6D4B9;">
+        <div class="col-md-4 d-flex align-items-center" style="padding-left: 30px;">
+            <span class="mb-3 mb-md-0 text-body-secondary">Mobidata 2.0 | 2025-2026</span>
+            <img style="height: 15px; margin-left: 5px;" src="{% static 'img/Bandeira_de_Salvador.png' %}">
+            <img style="height: 15px; margin-left: 2px;" src="{% static 'img/Bandeira_da_Bahia.png' %}">
+            <img style="height: 15px; margin-left: 2px;" src="{% static 'img/Flag_of_Brazil.png' %}">
+        </div>
+        <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
+            <li class="ms-3">
+                <img style="height: 50px; padding-right: 30px;"
+                    src="{% static 'img/MARCA_IFBA_HORIZONTAL_completa_CMYK_IFBA.png' %}">
+            </li>
+            <li class="ms-3">
+                <img style="height: 50px; padding-right: 30px;" src="{% static 'img/logo-obmob.png' %}">
+            </li>
+        </ul>
+    </footer>
+</body>

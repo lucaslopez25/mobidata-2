@@ -1,0 +1,48 @@
+<section id="{{ secao.id }}" class="mb-5 pt-4 border-top">
+    <h2 class="h3 mb-3">{{ secao.titulo }}</h2>
+
+    {% if secao.kpis_inline %}
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+        {% for kpi in secao.kpis_inline %}
+        <div class="col">
+            <div class="d-flex align-items-baseline gap-2">
+                <span class="fs-4 fw-bold">{{ kpi.valor }}</span>
+                <span class="text-muted small">{{ kpi.label }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if secao.narrativa %}
+    <p class="lead text-secondary">{{ secao.narrativa }}</p>
+    {% endif %}
+
+    <div class="row g-4 mb-3">
+        {% for g in secao.graficos %}
+        <div class="col-12 col-md-{{ g.cols|default:12 }}">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    {% if g.titulo or g.csv %}
+                    <div class="d-flex justify-content-between align-items-start mb-3 gap-2">
+                        {% if g.titulo %}
+                        <h6 class="card-subtitle text-muted mb-0">{{ g.titulo }}</h6>
+                        {% endif %}
+                        {% if g.csv %}
+                        <a href="{{ g.csv }}" class="btn btn-sm btn-outline-secondary py-0 px-2 text-nowrap">
+                            ⬇ CSV
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    {{ g.html|safe }}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if secao.fontes %}
+    <p class="small text-muted mb-0">Fonte: {{ secao.fontes }}</p>
+    {% endif %}
+</section>

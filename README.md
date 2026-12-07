@@ -61,6 +61,12 @@ make load-data
 docker exec -it mobidata_app pip freeze > requirements.txt
 ```
 
+- Para atualizar o models.py depois de criar nova tabela de dados
+
+```
+python manage.py inspectdb --database=dados_mobilidade > meu_app/models.py
+```
+
 - Para acessar o contâiner e executar comandos
 
 ```
