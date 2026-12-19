@@ -27,4 +27,26 @@
         {% endif %}
     </div>
 
+    <div class="row">
+        {% if grafico_evolucao_oferta_stco %}
+        <div class="grafico">
+            {{ grafico_evolucao_oferta_stco|safe }}
+            <p style="font-size: small; margin-bottom: 0;">
+                <b>OBS.:</b> Após a queda de 2020 em decorrência da pandemia, a oferta do STCO não retornou aos
+                patamares pré-pandemia: em 2025 as viagens representaram 87% e a quilometragem 68% dos valores
+                de 2019. (Ver item 2.1.24 no Anuário de Transportes Urbanos de Salvador de 2025)
+            </p>
+        </div>
+        <div>
+            <a href="{% url 'exportar_csv' 'dop_evolucao_oferta_stco' %}" class="btn btn-outline-success btn-sm">
+                <i class="fas fa-download"></i> Exportar Dados (CSV)
+            </a>
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            Nenhum dado disponível de grafico_evolucao_oferta_stco.
+        </div>
+        {% endif %}
+    </div>
+
 </section>

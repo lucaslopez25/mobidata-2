@@ -54,4 +54,27 @@
         {% endif %}
     </div>
 
+    <div class="row">
+        {% if grafico_domingo_e_meia %}
+        <div class="grafico">
+            {{ grafico_domingo_e_meia|safe }}
+            <p style="font-size: small; margin-bottom: 0;">
+                <b>OBS.:</b> O Domingo é Meia é uma política tarifária de meia tarifa aos domingos. Em 2025, o
+                programa somou 5.714.660 passageiros, o equivalente a apenas 1,8% da demanda total do STCO,
+                evidenciando o baixo uso da frota aos domingos. (Ver item 2.1.8 no Anuário de Transportes
+                Urbanos de Salvador de 2025)
+            </p>
+        </div>
+        <div>
+            <a href="{% url 'exportar_csv' 'dop_domingo_e_meia' %}" class="btn btn-outline-success btn-sm">
+                <i class="fas fa-download"></i> Exportar Dados (CSV)
+            </a>
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            Nenhum dado disponível de grafico_domingo_e_meia.
+        </div>
+        {% endif %}
+    </div>
+
 </section>

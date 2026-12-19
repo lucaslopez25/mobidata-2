@@ -18,6 +18,11 @@ AVAILABLE_MODELS_FOR_EXPORT = {
         'filename': 'historico_quilometragem.csv',
         'fields': ['ano', 'mes', 'quilometragem'],
     },
+    'dop_evolucao_oferta_stco': {
+        'model': EvolucaoOfertaStco,
+        'filename': 'evolucao_oferta_stco.csv',
+        'fields': ['ano', 'viagens', 'pct_incremento_viagens', 'quilometragem', 'pct_incremento_quilometragem'],
+    },
     'dop_corredores': {
         'model': CorredoresDeOnibus,
         'filename': 'corredores_de_onibus.csv',
@@ -32,6 +37,21 @@ AVAILABLE_MODELS_FOR_EXPORT = {
         'model': DemandaPaxPorPagamento,
         'filename': 'demanda_pax_pagamento.csv',
         'fields': ['ano', 'mes', 'tipo_pagamento', 'demanda', 'demanda_int_metro', 'demanda_int_stec', 'demanda_int_brt'],
+    },
+    'dop_domingo_e_meia': {
+        'model': DomingoEMeia,
+        'filename': 'domingo_e_meia.csv',
+        'fields': ['ano', 'mes', 'demanda', 'pct_demanda_total'],
+    },
+    'dop_categorias_gratuidade': {
+        'model': CategoriasGratuidade,
+        'filename': 'categorias_gratuidade.csv',
+        'fields': ['ano', 'categoria', 'quantidade'],
+    },
+    'dop_cartoes_ativos_por_categoria': {
+        'model': CartoesAtivosPorCategoria,
+        'filename': 'cartoes_ativos_por_categoria.csv',
+        'fields': ['ano', 'categoria', 'quantidade'],
     },
     'fdo_stco_idade_media_frota': {
         'model': HistoricoIdadeMediaFrota,

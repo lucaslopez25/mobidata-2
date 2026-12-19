@@ -18,9 +18,11 @@ from .comparativo_corredores_de_onibus import get_comparativo_corredores_de_onib
 from .historico_pax_transportados import get_historico_pax_transportados
 from .demanda_pax_pagamento import get_demanda_pax_pagamento
 from .demanda_pax_integracao import get_demanda_pax_integracao
+from .domingo_e_meia import get_domingo_e_meia
 
 # Oferta de Viagens e Quilometragem
 from .historico_km_percorridos import get_historico_km_percorridos
+from .evolucao_oferta_stco import get_evolucao_oferta_stco
 
 # Climatização da Frota
 from .climatizacao_frota_total import get_climatizacao_frota_total
@@ -28,6 +30,10 @@ from .climatizacao_frota_por_consorcio import get_climatizacao_frota_por_consorc
 
 # Receitas e Custos
 from .receitas_por_concessionaria import get_receitas_por_concessionaria
+
+# Gratuidade e Políticas Públicas
+from .categorias_gratuidade import get_categorias_gratuidade
+from .cartoes_ativos_por_categoria import get_cartoes_ativos_por_categoria
 
 ### Metrô
 # Passageiros

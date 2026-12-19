@@ -20,7 +20,11 @@ from dashboard.charts_and_data import (
     demanda_pax_integracao,
     historico_pax_transportados,
     historico_km_percorridos,
-    receitas_por_concessionaria
+    receitas_por_concessionaria,
+    domingo_e_meia,
+    evolucao_oferta_stco,
+    categorias_gratuidade,
+    cartoes_ativos_por_categoria
 )
 
 def home(request):
@@ -50,9 +54,11 @@ def home(request):
         'grafico_historico_pax_transportados': historico_pax_transportados.get_historico_pax_transportados().to_html(full_html=False, include_plotlyjs=False),
         'grafico_demanda_pax_pagamento': demanda_pax_pagamento.get_demanda_pax_pagamento().to_html(full_html=False, include_plotlyjs=False),
         'grafico_demanda_pax_integracao': demanda_pax_integracao.get_demanda_pax_integracao().to_html(full_html=False, include_plotlyjs=False),
+        'grafico_domingo_e_meia': domingo_e_meia.get_domingo_e_meia().to_html(full_html=False, include_plotlyjs=False),
 
         # Oferta de Viagens e Quilometragem
         'grafico_historico_km_percorridos': historico_km_percorridos.get_historico_km_percorridos().to_html(full_html=False, include_plotlyjs=False),
+        'grafico_evolucao_oferta_stco': evolucao_oferta_stco.get_evolucao_oferta_stco().to_html(full_html=False, include_plotlyjs=False),
 
         # Climatização da Frota
         'grafico_climatizacao_frota_total': climatizacao_frota_total.get_climatizacao_frota_total().to_html(full_html=False, include_plotlyjs=False),
@@ -60,6 +66,10 @@ def home(request):
 
         # Receitas e Custos
         'grafico_receitas_por_concessionaria': receitas_por_concessionaria.get_receitas_por_concessionaria(),
+
+        # Gratuidade e Políticas Públicas
+        'grafico_categorias_gratuidade': categorias_gratuidade.get_categorias_gratuidade().to_html(full_html=False, include_plotlyjs=False),
+        'grafico_cartoes_ativos_por_categoria': cartoes_ativos_por_categoria.get_cartoes_ativos_por_categoria().to_html(full_html=False, include_plotlyjs=False),
 
         ### Metrô
         # Passageiros 

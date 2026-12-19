@@ -1,0 +1,23 @@
+-- pg. 33, anuário 2025
+CREATE TABLE IF NOT EXISTS cartoes_ativos_por_categoria (
+    id SERIAL PRIMARY KEY,
+    ano INTEGER,
+    categoria VARCHAR(100),
+    quantidade INTEGER
+);
+
+TRUNCATE TABLE cartoes_ativos_por_categoria RESTART IDENTITY CASCADE;
+
+INSERT INTO cartoes_ativos_por_categoria(ano, categoria, quantidade) VALUES
+-- 2025
+(2025, 'ESTUDANTES', 114562),
+(2025, 'RODOVIÁRIO URBANO', 10680),
+(2025, 'AGENTE DE TRÂNSITO', 303),
+(2025, 'CARTEIRO', 306),
+(2025, 'DEFICIENTES', 39763),
+(2025, 'AGENTE DE TRANSPORTE', 187),
+(2025, 'JUIZADO DE MENORES', 229),
+(2025, 'JUSTIÇA DO TRABALHO', 6),
+(2025, 'JUSTIÇA FEDERAL', 1),
+(2025, 'RODOVIÁRIO INTERMUNICIPAL', 957)
+ON CONFLICT DO NOTHING;
