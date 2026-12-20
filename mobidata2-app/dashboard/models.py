@@ -33,6 +33,26 @@ class ArCondicionadoStco(models.Model):
         db_table = 'ar_condicionado_stco'
 
 
+class CartoesAtivosPorCategoria(models.Model):
+    ano = models.IntegerField(blank=True, null=True)
+    categoria = models.CharField(max_length=100, blank=True, null=True)
+    quantidade = models.IntegerField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'cartoes_ativos_por_categoria'
+
+
+class CategoriasGratuidade(models.Model):
+    ano = models.IntegerField(blank=True, null=True)
+    categoria = models.CharField(max_length=100, blank=True, null=True)
+    quantidade = models.BigIntegerField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'categorias_gratuidade'
+
+
 class ComparativoFrotaStco(models.Model):
     ano = models.IntegerField(primary_key=True)
     frota_operante = models.IntegerField(blank=True, null=True)
@@ -123,6 +143,29 @@ class DistribuicaoTaxisPorTipoDeServico(models.Model):
     class Meta:
         managed = False
         db_table = 'distribuicao_taxis_por_tipo_de_servico'
+
+
+class DomingoEMeia(models.Model):
+    ano = models.IntegerField(blank=True, null=True)
+    mes = models.IntegerField(blank=True, null=True)
+    demanda = models.BigIntegerField(blank=True, null=True)
+    pct_demanda_total = models.DecimalField(max_digits=5, decimal_places=2, blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'domingo_e_meia'
+
+
+class EvolucaoOfertaStco(models.Model):
+    ano = models.IntegerField(blank=True, null=True)
+    viagens = models.DecimalField(max_digits=10, decimal_places=1, blank=True, null=True)
+    pct_incremento_viagens = models.IntegerField(blank=True, null=True)
+    quilometragem = models.DecimalField(max_digits=15, decimal_places=2, blank=True, null=True)
+    pct_incremento_quilometragem = models.IntegerField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'evolucao_oferta_stco'
 
 
 class FrotaDeTaxis(models.Model):

@@ -30,7 +30,8 @@ def get_assaltos_por_viagem():
             xaxis_title='Ano-Mês',
             yaxis_title='Índice de Assaltos',
             hovermode="x unified",
-            template="plotly_white"
+            template="plotly_white",
+            height=450
         )
         
         grafico_indice_assaltos.update_traces(line_color='#d9534f')

@@ -100,9 +100,10 @@ def get_receitas_por_concessionaria():
         
         # Margens ajustadas: r=20 é suficiente agora que usamos 'domain'
         margin=dict(l=20, r=20, t=80, b=20),
-        
+        height=450,
+
         title="Evolução de Receitas",
         template="plotly_white"
     )
 
-    return fig.to_html(full_html=False, include_plotlyjs='cdn')
+    return fig.to_html(full_html=False, include_plotlyjs=False)

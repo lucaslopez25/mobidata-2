@@ -41,7 +41,8 @@ def get_demanda_pax_stec():
             xaxis_title='Ano-Mês',
             yaxis_title='Quantidade de Passageiros',
             hovermode="x unified",
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+            height=450
         )
         
     else:

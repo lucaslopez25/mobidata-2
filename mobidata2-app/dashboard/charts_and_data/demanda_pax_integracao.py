@@ -41,6 +41,6 @@ def get_demanda_pax_integracao():
         },
     )
     
-    fig.update_layout(xaxis_title='Ano-Mês', yaxis_title='Demanda Total')
+    fig.update_layout(xaxis_title='Ano-Mês', yaxis_title='Demanda Total', height=450)
     
     return fig

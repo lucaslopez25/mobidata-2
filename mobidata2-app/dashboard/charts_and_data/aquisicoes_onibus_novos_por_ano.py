@@ -26,7 +26,8 @@ def get_grafico_aquisicoes_onibus_novos_por_ano():
         grafico_aquisicoes_onibus_novos_por_ano.update_layout(
             xaxis=dict(tickmode='array', tickvals=df_veiculos_novos_ano['ano']),
             xaxis_title='Ano', 
-            yaxis_title='Quantidade'
+            yaxis_title='Quantidade',
+            height=450
         )
     else:
         grafico_aquisicoes_onibus_novos_por_ano = None

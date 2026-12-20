@@ -28,7 +28,7 @@ def get_frota_total():
             },
             color_discrete_map=get_cores_concessionarias()
         )
-        grafico_frota_total.update_layout(xaxis_title='Ano-Mês', yaxis_title='Quantidade Total')
+        grafico_frota_total.update_layout(xaxis_title='Ano-Mês', yaxis_title='Quantidade Total', height=450)
     else:
         grafico_frota_total = None
     

@@ -30,7 +30,8 @@ def get_historico_linhas_regulares():
         grafico_historico_linhas_regulares.update_layout(
             xaxis_title='Período (Ano-Mês)',
             yaxis_title='Qtd. de Linhas',
-            hovermode="x unified"
+            hovermode="x unified",
+            height=450
         )
     else:
         grafico_historico_linhas_regulares = None

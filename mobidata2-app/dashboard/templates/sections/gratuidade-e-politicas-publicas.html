@@ -1,0 +1,52 @@
+<section id="gratuidade-e-politicas-publicas" class="py-4">
+
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+        <h2>Gratuidade e Políticas Públicas</h2>
+    </div>
+
+    <div class="row">
+        {% if grafico_categorias_gratuidade %}
+        <div class="grafico">
+            {{ grafico_categorias_gratuidade|safe }}
+            <p style="font-size: small; margin-bottom: 0;">
+                <b>OBS.:</b> Passageiros beneficiados com gratuidade por categoria. Idosos e Pessoas com
+                Deficiência (PCD) concentram a maior parte do benefício e cresceram entre 2018 e 2025 (+51% e
+                +15%), enquanto as demais categorias apresentaram queda. (Ver item 2.1.26 no Anuário de
+                Transportes Urbanos de Salvador de 2025)
+            </p>
+        </div>
+        <div>
+            <a href="{% url 'exportar_csv' 'dop_categorias_gratuidade' %}" class="btn btn-outline-success btn-sm">
+                <i class="fas fa-download"></i> Exportar Dados (CSV)
+            </a>
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            Nenhum dado disponível de grafico_categorias_gratuidade.
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="row">
+        {% if grafico_cartoes_ativos_por_categoria %}
+        <div class="grafico">
+            {{ grafico_cartoes_ativos_por_categoria|safe }}
+            <p style="font-size: small; margin-bottom: 0;">
+                <b>OBS.:</b> Total de cartões ativos em 2025: 166.994, dos quais 52.432 são cartões com isenção
+                total. (Fonte: TRANSCARD. Ver item 2.1.29 no Anuário de Transportes Urbanos de Salvador de 2025)
+            </p>
+        </div>
+        <div>
+            <a href="{% url 'exportar_csv' 'dop_cartoes_ativos_por_categoria' %}"
+                class="btn btn-outline-success btn-sm">
+                <i class="fas fa-download"></i> Exportar Dados (CSV)
+            </a>
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            Nenhum dado disponível de grafico_cartoes_ativos_por_categoria.
+        </div>
+        {% endif %}
+    </div>
+
+</section>

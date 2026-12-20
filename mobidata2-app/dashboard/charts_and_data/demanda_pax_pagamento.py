@@ -27,6 +27,6 @@ def get_demanda_pax_pagamento():
         },
     )
     
-    fig.update_layout(xaxis_title='Ano-Mês', yaxis_title='Demanda')
+    fig.update_layout(xaxis_title='Ano-Mês', yaxis_title='Demanda', height=450)
 
     return fig

@@ -19,7 +19,7 @@ def get_historico_idade_media_da_frota():
             markers=True, 
             title='Idade média da frota'
         )
-        grafico.update_layout(xaxis_title='Ano-Mês', yaxis_title='Idade média em anos')
+        grafico.update_layout(xaxis_title='Ano-Mês', yaxis_title='Idade média em anos', height=450)
     else:
         grafico = None
 

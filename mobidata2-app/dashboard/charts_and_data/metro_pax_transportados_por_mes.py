@@ -20,7 +20,8 @@ def get_metro_pax_transportados_por_mes():
             df_mes, x='data_dt', y='passageiros', title='Passageiros Transportados no Metrô (Mensal)',
             markers=True,
             labels={'data_dt': 'Ano-Mês', 'passageiros': 'Passageiros'},
-            template='plotly_white'
+            template='plotly_white',
+            height=450
         )
     else:
         grafico_mes = None
