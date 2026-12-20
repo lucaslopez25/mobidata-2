@@ -30,5 +30,5 @@ def get_aquisicoes_onibus_usados_por_mes():
         color_discrete_map=get_cores_concessionarias()
     )
     
-    grafico.update_layout(xaxis_title='Ano-Mês', yaxis_title='Quantidade de ônibus adquiridos')
+    grafico.update_layout(xaxis_title='Ano-Mês', yaxis_title='Quantidade de ônibus adquiridos', height=450)
     return grafico

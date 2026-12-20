@@ -71,9 +71,15 @@ def get_evolucao_oferta_stco():
         template='plotly_white',
         hovermode='x unified',
         legend_title='Legenda',
+        height=450,
     )
     fig.update_xaxes(title_text='Ano', tickmode='linear', dtick=1)
     fig.update_yaxes(title_text='Viagens (milhões)', rangemode='tozero', secondary_y=False)
-    fig.update_yaxes(title_text='Quilometragem (milhões de km)', rangemode='tozero', secondary_y=True)
+    fig.update_yaxes(
+        title_text='Quilometragem (milhões de km)',
+        tickformat='.0f',
+        rangemode='tozero',
+        secondary_y=True,
+    )
 
     return fig

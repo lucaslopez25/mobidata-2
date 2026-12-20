@@ -18,7 +18,7 @@ def get_metro_pax_transportados_por_ano():
             title='Passageiros Transportados no Metrô (Anual)',
             labels={'ano': 'Ano', 'passageiros': 'Passageiros'},
         )
-        grafico_ano.update_layout(yaxis_title='Passageiros', xaxis_title='Ano')
+        grafico_ano.update_layout(yaxis_title='Passageiros', xaxis_title='Ano', height=450)
     else:
         grafico_ano = None
 

@@ -12,6 +12,13 @@ def get_categorias_gratuidade():
 
     df = pandas.DataFrame(list(queryset.values('ano', 'categoria', 'quantidade')))
 
+    ultimo_ano = df['ano'].max()
+    ordem_categorias = (
+        df[df['ano'] == ultimo_ano]
+        .sort_values('quantidade', ascending=False)['categoria']
+        .tolist()
+    )
+
     fig = plotxp.line(
         df,
         x='ano',
@@ -24,6 +31,7 @@ def get_categorias_gratuidade():
             'quantidade': 'Quantidade de passageiros',
             'categoria': 'Categoria',
         },
+        category_orders={'categoria': ordem_categorias},
     )
 
     fig.update_layout(
@@ -33,6 +41,7 @@ def get_categorias_gratuidade():
         legend_title='Categoria',
         hovermode='x unified',
         template='plotly_white',
+        height=450,
     )
 
     return fig

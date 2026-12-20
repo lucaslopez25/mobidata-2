@@ -20,6 +20,12 @@ body {
     padding-bottom: 8px;
 }
 
+/* Evita que gráficos sem altura explícita tenham o wrapper com height:100%
+   sobrepondo os textos de observação e botões seguintes */
+.grafico > div[style*="height:100%"] {
+    height: auto !important;
+}
+
 .logo-navbar {
     height: clamp(35px, 4vh, 60px); 
     width: auto;

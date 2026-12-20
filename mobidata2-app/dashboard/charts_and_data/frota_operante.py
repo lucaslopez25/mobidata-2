@@ -28,7 +28,7 @@ def get_frota_operante():
             },
             color_discrete_map=get_cores_concessionarias()
         )
-        grafico_frota_operante.update_layout(xaxis_title='Ano-Mês', yaxis_title='Quantidade Operante')
+        grafico_frota_operante.update_layout(xaxis_title='Ano-Mês', yaxis_title='Quantidade Operante', height=450)
     else:
         grafico_frota_operante = None
     

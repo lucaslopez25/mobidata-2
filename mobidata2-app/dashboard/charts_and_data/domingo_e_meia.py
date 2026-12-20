@@ -49,9 +49,17 @@ def get_domingo_e_meia():
         template='plotly_white',
         hovermode='x unified',
         legend_title='Legenda',
+        height=450,
     )
     fig.update_xaxes(title_text='Período (Ano-Mês)')
     fig.update_yaxes(title_text='Passageiros', rangemode='tozero', secondary_y=False)
-    fig.update_yaxes(title_text='% da demanda total', ticksuffix='%', rangemode='tozero', secondary_y=True)
+    fig.update_yaxes(
+        title_text='% da demanda total',
+        ticksuffix='%',
+        tickformat='.1f',
+        dtick=0.5,
+        range=[0, 2.8],
+        secondary_y=True,
+    )
 
     return fig

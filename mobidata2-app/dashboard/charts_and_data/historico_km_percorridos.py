@@ -24,7 +24,8 @@ def get_historico_km_percorridos():
     fig.update_layout(
         xaxis_title='Período (Ano-Mês)', 
         yaxis_title='Milhões de quilômetros (kms)',
-        template='plotly_white'
+        template='plotly_white',
+        height=450
     )
     
     return fig

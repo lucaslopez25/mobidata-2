@@ -43,7 +43,8 @@ def get_comparativo_frota_operante_frota_total():
             yaxis_title='Quantidade de Ônibus',
             legend_title='Legenda',
             xaxis=dict(tickmode='linear'),
-            hovermode="x unified"
+            hovermode="x unified",
+            height=450
         )
     else:
         grafico_comparativo_frota = None
